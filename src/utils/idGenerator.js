@@ -1,12 +1,13 @@
 import crypto from 'crypto';
+import { DEFAULTS, ID_CHARACTERS } from '../config/constants.js';
 
 /**
  * Generates a random alphanumeric room ID (uppercase, configurable length).
  * @param {number} length
  * @returns {string}
  */
-export function generateRoomId(length = 6) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+export function generateRoomId(length = DEFAULTS.ROOM_ID_LENGTH) {
+  const chars = ID_CHARACTERS.ROOM;
   let result = '';
   try {
     const randomBytes = crypto.randomBytes(length);
@@ -27,8 +28,8 @@ export function generateRoomId(length = 6) {
  * @param {number} length
  * @returns {string}
  */
-export function generateRoomPassword(length = 8) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+export function generateRoomPassword(length = DEFAULTS.ROOM_PASSWORD_LENGTH) {
+  const chars = ID_CHARACTERS.PASSWORD;
   let result = '';
   try {
     const randomBytes = crypto.randomBytes(length);
