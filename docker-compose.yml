@@ -3,19 +3,19 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    environment:
-      PORT: ${PORT:-}
-      ROOM_EXPIRY_MS: ${ROOM_EXPIRY_MS:-}
-      ROOM_ID_LENGTH: ${ROOM_ID_LENGTH:-}
-      ROOM_PASSWORD_LENGTH: ${ROOM_PASSWORD_LENGTH:-}
-      HEARTBEAT_INTERVAL_MS: ${HEARTBEAT_INTERVAL_MS:-}
-      MAX_MISSED_PINGS: ${MAX_MISSED_PINGS:-}
+
+    env_file:
+      - .env
+
     ports:
       - "${PORT:-4000}:${PORT:-4000}"
+
     init: true
     restart: unless-stopped
     read_only: true
+
     cap_drop:
       - ALL
+
     security_opt:
       - no-new-privileges:true
