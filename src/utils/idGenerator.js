@@ -14,7 +14,7 @@ export function generateRoomId(length = DEFAULTS.ROOM_ID_LENGTH) {
     for (let i = 0; i < length; i++) {
       result += chars[randomBytes[i] % chars.length];
     }
-  } catch (err) {
+  } catch {
     // Fallback if crypto.randomBytes fails or is unavailable
     for (let i = 0; i < length; i++) {
       result += chars.charAt(Math.floor(Math.random() * chars.length));
@@ -36,7 +36,7 @@ export function generateRoomPassword(length = DEFAULTS.ROOM_PASSWORD_LENGTH) {
     for (let i = 0; i < length; i++) {
       result += chars[randomBytes[i] % chars.length];
     }
-  } catch (err) {
+  } catch {
     // Fallback
     for (let i = 0; i < length; i++) {
       result += chars.charAt(Math.floor(Math.random() * chars.length));
