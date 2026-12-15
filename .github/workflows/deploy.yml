@@ -1,4 +1,4 @@
-name: ghostRoom Backend Deploy 
+name: ghostRoom Backend Deploy
 
 on:
   push:
@@ -6,8 +6,30 @@ on:
       - main
 
 jobs:
-  deploy:
+  lint:
+    name: ESLint Check
     runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+  deploy:
+    name: Deploy to EC2
+    runs-on: ubuntu-latest
+    needs: lint
 
     steps:
       - name: Deploy to EC2
@@ -17,10 +39,10 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
+            set -e
+
             cd /home/ubuntu/ghostRoom_backend/Anonymous_chat_backend
 
-            git pull origin main
-
-            sudo docker compose --env-file .env down
+            git pull --ff-only origin main
 
             sudo docker compose --env-file .env up -d --build
